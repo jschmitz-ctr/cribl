@@ -1,0 +1,1 @@
+{"name":"tenable_activity_logs","version":"0.0.1","minLogStreamVersion":"4.17.0","description":"A Cribl Pack to ingest, unroll, and normalize Tenable activity logs events via REST API.","displayName":"Tenable Activity Logs Rest Collector IO","tags":{"streamtags":["tenable"],"dataType":["logs"],"useCase":["aggregation","routing"]},"exports":[]}

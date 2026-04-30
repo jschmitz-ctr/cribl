@@ -1,0 +1,42 @@
+output: default
+streamtags: []
+groups: {}
+asyncFuncTimeout: 1000
+functions:
+  - id: code
+    filter: "true"
+    conf:
+      maxNumOfIterations: 5000
+      activeLogSampleRate: 1
+      useUniqueLogChannel: true
+      code: "if (Array.isArray(__e.fields)) {\r
+
+        __e.fields.forEach(f => {\r
+
+        \ __e[f.key] = f.value;\r
+
+        });\r
+
+        delete __e.fields;\r
+
+        }"
+    description: Flatten the nested 'fields' array into top-level key-value pairs
+  - id: flatten
+    filter: "true"
+    conf:
+      fields:
+        - actor
+      prefix: ""
+      depth: 2
+      delimiter: _
+    description: Flatten the nested 'actor' array into top-level key-value pairs
+  - id: flatten
+    filter: "true"
+    conf:
+      fields:
+        - target
+      prefix: ""
+      depth: 5
+      delimiter: _
+    description: Flatten the nested 'target' array into top-level key-value pairs
+description: ""

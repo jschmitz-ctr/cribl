@@ -1,0 +1,8 @@
+KXRMuy:
+  sampleName: sample_20260429-104820.json
+  description: Sample response from Tenable activity logs endpoint
+  tags: tenable
+  created: 1777474187981
+  isPackOnly: true
+  size: 443605
+  numEvents: 500

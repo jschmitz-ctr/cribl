@@ -1,0 +1,23 @@
+Tenable Ruleset:
+  lib: custom
+  minRawLength: 256
+  rules:
+    - condition: source.includes('cloud.tenable.com/audit-log/v1/events')
+      type: json_array
+      timestampAnchorRegex: /^/
+      timestamp:
+        type: format
+        length: 150
+        format: "%Y-%m-%dT%H:%M:%S.%L"
+      timestampTimezone: UTC
+      timestampEarliest: -420weeks
+      timestampLatest: +1week
+      maxEventBytes: 51200
+      disabled: false
+      parserEnabled: false
+      shouldUseDataRaw: false
+      jsonExtractAll: true
+      name: Tenable Activity Logs
+      jsonTimeField: received
+  tags: tenable
+  description: Event breaking rules for Tenable API sources

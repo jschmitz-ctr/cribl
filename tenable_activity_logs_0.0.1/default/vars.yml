@@ -1,0 +1,11 @@
+aws_s3_bucket_name:
+  type: string
+  lib: custom
+  value: "'amzn-s3-your-bucket-111122223333-us-east-2-an'"
+  description: AWS S3 bucket name for storing Tenable activity log events
+tenable_domain:
+  type: string
+  lib: custom
+  value: "'cloud.tenable.com'"
+  description: Domain for your Tenable environment
+  tags: ""

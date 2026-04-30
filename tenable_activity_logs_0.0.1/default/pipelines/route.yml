@@ -1,0 +1,16 @@
+id: default
+groups: {}
+comments: []
+routes:
+  - id: 2psAWk
+    name: tenable_activity_logs_route
+    final: true
+    disabled: false
+    pipeline: tenable_activity_logs_pipeline
+    description: Automatically routes the incoming Tenable activity logs data
+      through the normalization pipeline and out to the AWS S3 destination.
+    enableOutputExpression: false
+    outputExpression: C.vars['aws_s3_bucket-name']
+    filter: "true"
+    clones: []
+    output: tenable_activity_logs_s3_bucket
